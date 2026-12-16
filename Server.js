@@ -14,6 +14,14 @@ let databaseReady = false;
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+  res.json({
+    name: 'POS API',
+    status: 'running',
+    health: '/api/health'
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   const connected = databaseReady && mongoose.connection.readyState === 1;
   res.status(connected ? 200 : 503).json({
